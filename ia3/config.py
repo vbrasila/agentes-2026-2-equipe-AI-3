@@ -65,7 +65,7 @@ MODELOS_CANDIDATOS = [LLM_MODEL] + [m for m in ("openai/gpt-oss-120b",) if m != 
 # [B06] Controle de experimento: temperatura e tamanho da resposta  (relatorio: ia3/config.py, bloco 6 de 11)
 # Controle de experimento (Encontro 10, limitacao 6): temperatura fixa.
 TEMPERATURA = 0.0
-MAX_TOKENS = 1200
+MAX_TOKENS = 4000
 
 # [B07] Tabela de precos e custo em dolares  (relatorio: ia3/config.py, bloco 7 de 11)
 # Dolares por MILHAO de tokens, preco publicado do Groq (conferido no Enc. 4).
