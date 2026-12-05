@@ -1,0 +1,102 @@
+{
+  "_sobre": "Base de conhecimento do simulador academico IA3. Fonte controlada para reduzir diagnosticos inventados (proposta, sec. 13). Os sintomas usam o vocabulario do quadro de evidencias: atributo nivel (alta|baixa|normal), tendencia (crescente|decrescente|estavel), estabilidade (instavel|regular), forma (rampa|degrau), e tag para os registros de operacao. Peso de 1 a 3: quanto o sintoma pesa a favor (se casa) ou contra (se a observacao contradiz).",
+  "falhas": {
+    "rolamento": {
+      "nome": "Desgaste de rolamento",
+      "descricao": "Degradacao progressiva do rolamento do mancal. A vibracao cresce de forma gradual (rampa), a temperatura do mancal sobe, e a corrente do motor nao aumenta na mesma proporcao. Lubrificacao vencida e fator contribuinte. A hidraulica da bomba fica normal.",
+      "sintomas": [
+        {"variavel": "vibracao", "atributo": "nivel", "valor": "alta", "peso": 2},
+        {"variavel": "vibracao", "atributo": "forma", "valor": "rampa", "peso": 2},
+        {"variavel": "temperatura_mancal", "atributo": "nivel", "valor": "alta", "peso": 3},
+        {"variavel": "corrente", "atributo": "nivel", "valor": "normal", "peso": 2},
+        {"variavel": "temperatura", "atributo": "tendencia", "valor": "crescente", "peso": 1},
+        {"variavel": "vazao", "atributo": "nivel", "valor": "normal", "peso": 1},
+        {"variavel": "registros", "atributo": "tag", "valor": "lubrificacao_vencida", "peso": 1}
+      ],
+      "verificacoes": ["historico de vibracao (forma da subida)", "temperatura do mancal", "historico de corrente (sem aumento proporcional)", "condicao de lubrificacao nos registros"],
+      "acoes": [
+        {"id": "A-ROL-1", "texto": "Inspecionar o conjunto motor/rolamento (analise de vibracao e temperatura de mancal) e programar parada para substituicao do rolamento"},
+        {"id": "A-ROL-2", "texto": "Avaliar a continuidade operacional e lubrificar os mancais conforme o plano enquanto a parada nao ocorre"}
+      ],
+      "criticidade_base": "alta",
+      "termos": "vibracao alta crescente gradual temperatura mancal rolamento lubrificacao desgaste ruido metalico"
+    },
+    "desalinhamento": {
+      "nome": "Desalinhamento do acoplamento",
+      "descricao": "Desalinhamento entre motor e bomba. A vibracao sobe de uma vez (degrau), em geral logo depois de uma intervencao no acoplamento, e fica estavel num patamar alto. A temperatura do mancal pode subir pouco.",
+      "sintomas": [
+        {"variavel": "vibracao", "atributo": "nivel", "valor": "alta", "peso": 2},
+        {"variavel": "vibracao", "atributo": "forma", "valor": "degrau", "peso": 3},
+        {"variavel": "temperatura_mancal", "atributo": "nivel", "valor": "alta", "peso": 1},
+        {"variavel": "corrente", "atributo": "nivel", "valor": "normal", "peso": 1},
+        {"variavel": "registros", "atributo": "tag", "valor": "intervencao_acoplamento", "peso": 2}
+      ],
+      "verificacoes": ["forma da subida da vibracao (degrau ou rampa)", "intervencao recente no acoplamento nos registros"],
+      "acoes": [
+        {"id": "A-DES-1", "texto": "Verificar o alinhamento do acoplamento motor-bomba e realinhar"}
+      ],
+      "criticidade_base": "media",
+      "termos": "vibracao alta degrau patamar acoplamento desalinhamento intervencao manutencao"
+    },
+    "sobrecarga": {
+      "nome": "Sobrecarga do motor",
+      "descricao": "O motor trabalha acima da carga de projeto. A corrente e elevada e persistente, crescendo com a carga, e a temperatura do motor sobe. A vibracao pode ter alteracao secundaria. Mudanca de produto ou de ponto de operacao costuma ser a origem.",
+      "sintomas": [
+        {"variavel": "corrente", "atributo": "nivel", "valor": "alta", "peso": 3},
+        {"variavel": "corrente", "atributo": "tendencia", "valor": "crescente", "peso": 2},
+        {"variavel": "temperatura", "atributo": "nivel", "valor": "alta", "peso": 2},
+        {"variavel": "vazao", "atributo": "nivel", "valor": "normal", "peso": 1},
+        {"variavel": "registros", "atributo": "tag", "valor": "aumento_de_carga", "peso": 1}
+      ],
+      "verificacoes": ["historico de corrente", "tendencia termica do motor", "mudanca de carga ou de produto nos registros"],
+      "acoes": [
+        {"id": "A-SOB-1", "texto": "Avaliar a carga do processo (viscosidade e densidade do produto, ponto de operacao) e reduzir a carga do motor"},
+        {"id": "A-SOB-2", "texto": "Conferir a protecao termica do motor antes de manter a operacao"}
+      ],
+      "criticidade_base": "alta",
+      "termos": "corrente alta elevada persistente temperatura motor aquecimento carga sobrecarga viscosidade"
+    },
+    "cavitacao": {
+      "nome": "Cavitacao na bomba",
+      "descricao": "Formacao e colapso de bolhas de vapor por pressao de succao insuficiente. A pressao de descarga fica instavel, a vazao cai, a vibracao sobe de forma irregular e pode haver relato de ruido anormal, como cascalho. A pressao de succao fica baixa.",
+      "sintomas": [
+        {"variavel": "pressao", "atributo": "estabilidade", "valor": "instavel", "peso": 3},
+        {"variavel": "pressao_succao", "atributo": "nivel", "valor": "baixa", "peso": 3},
+        {"variavel": "vazao", "atributo": "nivel", "valor": "baixa", "peso": 2},
+        {"variavel": "vibracao", "atributo": "nivel", "valor": "alta", "peso": 2},
+        {"variavel": "vibracao", "atributo": "estabilidade", "valor": "instavel", "peso": 1},
+        {"variavel": "registros", "atributo": "tag", "valor": "ruido_anormal", "peso": 2},
+        {"variavel": "temperatura", "atributo": "nivel", "valor": "normal", "peso": 1}
+      ],
+      "verificacoes": ["pressao de succao", "estabilidade da pressao de descarga", "vazao", "relato de ruido nos registros"],
+      "acoes": [
+        {"id": "A-CAV-1", "texto": "Inspecionar o sistema de succao: filtro ou crivo, valvula de succao e nivel do tanque (NPSH disponivel)"},
+        {"id": "A-CAV-2", "texto": "Reduzir a vazao ate o ruido cessar, enquanto a succao nao e normalizada"}
+      ],
+      "criticidade_base": "alta",
+      "termos": "pressao instavel oscilando vazao baixa reduzida vibracao irregular ruido cascalho succao cavitacao bolhas"
+    },
+    "obstrucao": {
+      "nome": "Restricao ou obstrucao na descarga",
+      "descricao": "Restricao na linha de recalque ou valvula de descarga parcialmente fechada. A vazao cai, a pressao de descarga sobe e fica estavel, a corrente cai porque a bomba centrifuga entrega menos potencia hidraulica. A succao fica normal.",
+      "sintomas": [
+        {"variavel": "vazao", "atributo": "nivel", "valor": "baixa", "peso": 3},
+        {"variavel": "pressao", "atributo": "nivel", "valor": "alta", "peso": 3},
+        {"variavel": "corrente", "atributo": "nivel", "valor": "baixa", "peso": 2},
+        {"variavel": "pressao_succao", "atributo": "nivel", "valor": "normal", "peso": 3},
+        {"variavel": "pressao", "atributo": "estabilidade", "valor": "regular", "peso": 1}
+      ],
+      "verificacoes": ["pressao de descarga", "pressao de succao (para separar de cavitacao)", "corrente"],
+      "acoes": [
+        {"id": "A-OBS-1", "texto": "Verificar a valvula de descarga e a linha de recalque em busca de restricao ou obstrucao"},
+        {"id": "A-OBS-2", "texto": "Conferir o ponto de operacao na curva da bomba antes de reabrir a linha"}
+      ],
+      "criticidade_base": "media",
+      "termos": "vazao baixa reduzida pressao alta descarga restricao obstrucao valvula fechada entupimento corrente baixa"
+    }
+  },
+  "acoes_gerais": {
+    "A-NOR-0": "Manter a operacao. Nenhuma acao necessaria.",
+    "A-GER-1": "Inspecao manual do conjunto motor-bomba, com as verificacoes pendentes listadas. Evidencia insuficiente para apontar uma causa."
+  }
+}

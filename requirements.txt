@@ -1,0 +1,19 @@
+# Versoes fixadas (regra da disciplina). Conferidas neste projeto em 03/12/2026.
+#
+# O MVP (modos workflow e regras) precisa SO de numpy, pandas e scikit-learn.
+# openai entra para os modos llm; streamlit, para a interface.
+
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+
+# A mesma do lab do Encontro 10 (agent-framework-openai exige >=2.25,<4).
+openai==3.37.0
+
+# UNICA faixa aberta, e de proposito: a interface nao pode ser instalada nem
+# conferida na maquina onde este pacote foi escrito. Depois do primeiro
+# `pip install`, rode `pip freeze | grep streamlit` e fixe aqui com ==.
+streamlit>=1.40,<2
+
+# Opcional, so para o grafico da secao 8 do notebook.
+matplotlib==3.11.2
